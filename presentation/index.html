@@ -670,7 +670,7 @@ function decision(x, y, w, persona, question, hint, accent) {
 }
 
 /* A left-aligned step row with an owner chip on the right, used by the
-   "your own teammate" graphic on slide 3. SVG text does not wrap, so the
+   "your own teammate" graphic on the "what CoCo is" slide. SVG text does not wrap, so the
    labels passed in here are deliberately short. */
 function teamRow(x, y, w, label, owner, accent) {
   const h = 32, chipW = 62;
@@ -789,6 +789,102 @@ const SLIDES = [
 
 /* 3 -------------------------------------------------- */
 {
+  id: "prompt-pattern",
+  title: "What CoCo is, and how to ask it",
+  html: `<p class="kicker">Definition and framing</p>
+  <h2>A teammate that does the work &mdash; so frame the task</h2>
+  <div class="grid g2">
+    <div class="card hl"><span class="tag">It is</span>
+      <h3>An agent that does the work</h3>
+      <p>${Yc(YOU)} describe${S} an outcome. It reads ${YOUR} catalog, lineage and RBAC, writes and runs the SQL or Python,
+        checks the result and fixes its own mistakes &mdash; in multi-step tasks, not single answers.</p></div>
+    <div class="card hl"><span class="tag">It is not</span>
+      <h3>Autocomplete with a chat box</h3>
+      <p>Not a plugin that guesses at table names, and not a text-to-SQL box that hands back a query and wishes
+        ${YOU} luck running it. Every statement still runs under ${THEIR} role.</p></div>
+  </div>
+  <p class="kicker" style="margin-top:.9rem">Frame every task the same way</p>
+  <div class="grid g4">
+    <div class="card hl"><span class="lead-num">1</span><h3>Context</h3>
+      <p>Which database, what the business question is, what you already know.</p></div>
+    <div class="card hl"><span class="lead-num">2</span><h3>Constraints</h3>
+      <p>Read-only first. Which warehouse. What not to change. Ask before acting.</p></div>
+    <div class="card hl"><span class="lead-num">3</span><h3>Output</h3>
+      <p>The shape you need: a table, two sentences for a manager, a view, a file.</p></div>
+    <div class="card hl accent"><span class="lead-num">4</span><h3>Verification</h3>
+      <p>How will we know it is right? A count, a reconciliation, a source you opened.</p></div>
+  </div>
+  <div class="callout"><p><strong>Mental shift:</strong> a teammate who already knows ${YOUR} account and never tires of the
+    tedious middle &mdash; ${YOU} still review and approve. <strong>Audience is part of the output:</strong> "two sentences for a
+    regional sales director, no SQL" beats "summarise".</p></div>`,
+},
+
+/* 4 -------------------------------------------------- */
+{
+  id: "ai-landscape",
+  title: "Two doors, one control plane",
+  html: `<p class="kicker">Direction</p>
+  <h2>Two doors, one control plane</h2>
+  <p class="sub">Models sit above, ${YOUR} data and applications sit below, and in between one place settles
+    identity, permission, cost and audit. That layer outlives whichever model is best this quarter.</p>
+  <div class="split" style="grid-template-columns:1fr 250px">
+  <svg class="diagram" viewBox="0 0 760 470" role="img"
+       aria-label="Models above, your data and applications below, and between them one agentic control plane that both Snowflake CoWork and Snowflake CoCo enter through.">
+    <g class="hl"><rect class="box" x="130" y="8" width="500" height="80" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="380.0" y="45.0" text-anchor="middle">Snowflake-hosted models</text>
+    <text class="t-sub" style="font-size:14.5px" x="380.0" y="70.0" text-anchor="middle">Anthropic, OpenAI and others, swappable</text></g>
+    <path class="link-accent" d="M380 88 L380 148"></path>
+    <g class="hl"><rect class="box" x="0" y="150" width="205" height="96" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="102.5" y="195.0" text-anchor="middle">Snowflake CoWork</text>
+    <text class="t-sub" style="font-size:14.5px" x="102.5" y="220.0" text-anchor="middle">Where business users ask</text></g>
+    <g class="hl"><rect class="box-accent" x="235" y="144" width="290" height="108" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="380.0" y="195.0" text-anchor="middle">Agentic control plane</text>
+    <text class="t-sub" style="font-size:14.5px" x="380.0" y="220.0" text-anchor="middle">Identity, permission, cost, audit</text></g>
+    <g class="hl"><rect class="box" x="555" y="150" width="205" height="96" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="657.5" y="195.0" text-anchor="middle">Snowflake CoCo</text>
+    <text class="t-sub" style="font-size:14.5px" x="657.5" y="220.0" text-anchor="middle">Where builders build</text></g>
+    <path class="link" d="M205 198 L233 198"></path>
+    <path class="link" d="M527 198 L555 198"></path>
+    <path class="link-accent" d="M380 252 L380 306"></path>
+    <path class="link-accent" d="M190 306 L570 306"></path>
+    <path class="link-accent" d="M190 306 L190 340"></path>
+    <path class="link-accent" d="M570 306 L570 340"></path>
+    <g class="hl"><rect class="box" x="0" y="340" width="370" height="100" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="185.0" y="387.0" text-anchor="middle">Your data and its context</text>
+    <text class="t-sub" style="font-size:14.5px" x="185.0" y="412.0" text-anchor="middle">Catalog, lineage, semantic views, RBAC</text></g>
+    <g class="hl"><rect class="box" x="390" y="340" width="370" height="100" rx="12"></rect>
+    <text class="t-title" style="font-size:21px" x="575.0" y="387.0" text-anchor="middle">Software and applications</text>
+    <text class="t-sub" style="font-size:14.5px" x="575.0" y="412.0" text-anchor="middle">Pipelines, repos, apps, MCP tools</text></g>
+  </svg>
+  <div class="rail hl">
+    <h3>Frontier models, one platform</h3>
+    <ul>
+      <li><strong>Claude Opus 5.5</strong></li>
+      <li><strong>OpenAI GPT 6 Sol</strong></li>
+      <li><strong>Claude Sonnet 5.5</strong></li>
+      <li><strong>Grok 4.7</strong> <span class="pill muted">preview</span></li>
+      <li><strong>Gemini Pro 3.1</strong> <span class="pill muted">preview</span></li>
+      <li><strong>Kimi K3</strong> <span class="pill muted">preview</span></li>
+      <li><strong>DeepSeek V4 Flash</strong> <span class="pill muted">private preview</span></li>
+      <li><strong>Gemini 4 Carbon</strong> <span class="pill muted">preview</span></li>
+      <li><strong>GLM 5.3</strong> <span class="pill muted">preview</span></li>
+      <li><strong>Claude Haiku 5.5</strong> <span class="pill muted">preview</span></li>
+      <li><strong>Gemini Flash 3.8</strong></li>
+    </ul>
+    <p class="muted" style="font-size:.78rem;margin:.6rem 0 0">Hosted in Snowflake, so one bill, one
+      audit trail and one set of permissions whichever ${YOU} use${S}. CoCo runs <code>auto</code> by
+      default and lets ${YOU} pin a model instead. Cross-region inference required.</p>
+  </div>
+  </div>
+  <div class="callout"><p><strong>It cannot do anything ${YOU} could not do by hand.</strong> Every statement
+    runs as the connected user and role, so masking policies, row access policies and object privileges all
+    still apply &mdash; there is no service account with wider reach. Every query is stamped with a query tag
+    naming the surface (<code>cortex_code_desktop</code>, <code>cortex_code_cli</code>), so ${YOUR} audit
+    trail shows exactly what the agent did and what a person did.</p></div>`,
+},
+
+/* 5 -------------------------------------------------- */
+{
   id: "agenda",
   title: "Agenda",
   html: `<p class="kicker">90 minutes, Eastern Time</p>
@@ -815,7 +911,7 @@ const SLIDES = [
     If we run behind, we cut a lab's later steps &mdash; never verification or cleanup.</p>`,
 },
 
-/* 4 -------------------------------------------------- */
+/* 6 -------------------------------------------------- */
 {
   id: "possible",
   title: "The art of the possible, by role",
@@ -833,43 +929,6 @@ const SLIDES = [
   </div>
   <div class="callout"><p><strong>Today vs. take-home:</strong> research, exploration, a pipeline, a semantic view and an agent live.
     Apps (Lab 41), query tuning (Lab 61) and reusable skills (Lab 71) are in the repo for later.</p></div>`,
-},
-
-/* 5 -------------------------------------------------- */
-{
-  id: "prompt-pattern",
-  title: "A prompt pattern that scales",
-  html: `<p class="kicker">Framing the task</p>
-  <h2>Context, constraints, output, verification</h2>
-  <div class="grid g4">
-    <div class="card hl"><span class="lead-num">1</span><h3>Context</h3>
-      <p>Which database, what the business question is, what you already know.</p></div>
-    <div class="card hl"><span class="lead-num">2</span><h3>Constraints</h3>
-      <p>Read-only first. Which warehouse. What not to change. Ask before acting.</p></div>
-    <div class="card hl"><span class="lead-num">3</span><h3>Output</h3>
-      <p>The shape you need: a table, two sentences for a manager, a view, a file.</p></div>
-    <div class="card hl accent"><span class="lead-num">4</span><h3>Verification</h3>
-      <p>How will we know it is right? A count, a reconciliation, a source you opened.</p></div>
-  </div>
-  <div class="callout"><p><strong>Audience and style are part of the output.</strong> "Explain this for a regional sales
-    director, in plain language, two sentences, no SQL" gets a different &mdash; and more useful &mdash; answer than "summarise".</p></div>`,
-},
-
-/* 6 -------------------------------------------------- */
-{
-  id: "reuse-context",
-  title: "Carry context forward",
-  html: `<p class="kicker">Building on previous work</p>
-  <h2>Save what you learned, reuse it on purpose</h2>
-  <p class="sub">At the end of today you will write a short project note: the definitions you settled, your
-    preferences, the checks that mattered. Next time, you hand it to CoCo at the start.</p>
-  <div class="grid g3">
-    <div class="card hl"><h3>Definitions</h3><p>"MRR counts current, active subscription versions only."</p></div>
-    <div class="card hl"><h3>Preferences</h3><p>"Read-only exploration first. Explain for business readers. Show the SQL."</p></div>
-    <div class="card hl"><h3>Checks</h3><p>"Reconcile totals to the source table before trusting a view or an agent."</p></div>
-  </div>
-  <div class="callout"><p><strong>Be explicit.</strong> We will not assume CoCo remembers this automatically. A note you
-    own and reference is predictable; when it is reusable procedure, Lab 71 turns it into a skill.</p></div>`,
 },
 
 /* 7 -------------------------------------------------- */
@@ -919,10 +978,20 @@ const SLIDES = [
       <p class="muted">Not ready? Watch along &mdash; every step is in <code>EVENT_GUIDE.md</code>.</p></div>
   </div>
   <div class="callout"><p><strong>Never run the labs as <code>ACCOUNTADMIN</code>.</strong> Self-service trial? An admin must add a
-    payment method before AI features work. <strong>Poll:</strong> how ready are you, 1&ndash;5?</p></div>`,
+    payment method before AI features work.</p></div>`,
 },
 
 /* 9 -------------------------------------------------- */
+{
+  id: "poll-confidence",
+  title: "Poll",
+  html: `<div class="center" style="min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <p class="pill-lg">Poll</p>
+    <h2 style="max-width:24ch;font-size:clamp(2.2rem,4.6vw,4rem)">How confident are you feeling about the material we&rsquo;ve covered so far?</h2>
+  </div>`,
+},
+
+/* 10 -------------------------------------------------- */
 {
   id: "lab10",
   title: "Lab 10 checkpoint",
@@ -937,7 +1006,7 @@ const SLIDES = [
   <div class="callout"><p><strong>Done when:</strong> you have a short answer, one claim you checked yourself, and one open question. No SQL in this step.</p></div>`,
 },
 
-/* 10 -------------------------------------------------- */
+/* 11 -------------------------------------------------- */
 {
   id: "lab11",
   title: "Lab 11: explore unfamiliar data",
@@ -949,11 +1018,20 @@ const SLIDES = [
     <div class="card hl"><span class="lead-num">2</span><h3>Explore</h3><p>Ask CoCo to map the tables, read-only.</p></div>
     <div class="card hl accent"><span class="lead-num">3</span><h3>Define revenue</h3><p>Agree the definition before computing anything.</p></div>
     <div class="card hl"><span class="lead-num">4</span><h3>Answer it</h3><p>Compute the trend with the agreed definition. Verify and rewrite are stretches.</p></div>
-  </div>
-  <div class="callout"><p><strong>Poll:</strong> how confident are you guiding CoCo through a multi-step exploration?</p></div>`,
+  </div>`,
 },
 
-/* 11 -------------------------------------------------- */
+/* 12 -------------------------------------------------- */
+{
+  id: "poll-pace",
+  title: "Poll",
+  html: `<div class="center" style="min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <p class="pill-lg">Poll</p>
+    <h2 style="max-width:24ch;font-size:clamp(2.2rem,4.6vw,4rem)">On a scale of 1&ndash;5, how is the current pace of the lab section?</h2>
+  </div>`,
+},
+
+/* 13 -------------------------------------------------- */
 {
   id: "lab21",
   title: "Lab 21: a pipeline from a spec",
@@ -969,7 +1047,7 @@ const SLIDES = [
     returns correct results once, then never refreshes. Proving it is incremental (Step 4) is take-home.</p></div>`,
 },
 
-/* 12 -------------------------------------------------- */
+/* 14 -------------------------------------------------- */
 {
   id: "lab31",
   title: "Lab 31: a semantic view",
@@ -981,10 +1059,20 @@ const SLIDES = [
     <div class="card hl accent"><span class="lead-num">2</span><h3>Build it</h3><p>Encode "current and active" in the metric itself, not in a note someone has to remember.</p></div>
     <div class="card hl"><span class="lead-num">3</span><h3>Ask as a business user</h3><p>Compare the answer with the expected total in the guide.</p></div>
   </div>
-  <div class="callout"><p><strong>Poll:</strong> what is the biggest challenge you have hit so far? A proper evaluation set (Step 4) is take-home.</p></div>`,
+  <div class="callout"><p>A proper evaluation set (Step 4) is take-home.</p></div>`,
 },
 
-/* 13 -------------------------------------------------- */
+/* 15 -------------------------------------------------- */
+{
+  id: "poll-challenge",
+  title: "Poll",
+  html: `<div class="center" style="min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <p class="pill-lg">Poll</p>
+    <h2 style="max-width:24ch;font-size:clamp(2.2rem,4.6vw,4rem)">What is the biggest challenge you&rsquo;ve encountered so far in the labs?</h2>
+  </div>`,
+},
+
+/* 16 -------------------------------------------------- */
 {
   id: "lab32",
   title: "Lab 32: a Cortex Agent",
@@ -1000,7 +1088,7 @@ const SLIDES = [
     Trying to break the agent (Step 4) is take-home.</p></div>`,
 },
 
-/* 14 -------------------------------------------------- */
+/* 17 -------------------------------------------------- */
 {
   id: "wrap-up",
   title: "Save and clean up",
@@ -1019,7 +1107,7 @@ const SLIDES = [
     the guides and this deck &mdash; was built using CoCo.</p></div>`,
 },
 
-/* 15 -------------------------------------------------- */
+/* 18 -------------------------------------------------- */
 {
   id: "other-labs",
   title: "All 26 labs: choose your next track",
@@ -1036,7 +1124,7 @@ const SLIDES = [
   <p class="muted" style="margin-top:.9rem">Take-home, not extra live labs. Check each guide's prerequisites and cleanup &mdash; some need the admin script's optional bundles.</p>`,
 },
 
-/* 16 -------------------------------------------------- */
+/* 19 -------------------------------------------------- */
 {
   id: "other-labs-toolkit",
   title: "Make CoCo your own: more take-home labs",
@@ -1052,7 +1140,7 @@ const SLIDES = [
   <p style="margin-top:1rem"><a href="${REPO_URL}/blob/main/LABS.md">Browse all 26 labs, durations and the highlighted diagramming lab in LABS.md</a></p>`,
 },
 
-/* 17 -------------------------------------------------- */
+/* 20 -------------------------------------------------- */
 {
   id: "links",
   title: "Next steps and links",
@@ -1071,11 +1159,20 @@ const SLIDES = [
   </div>
   <div class="center" style="margin-top:1.4rem">
     <h2 style="max-width:none">Questions?</h2>
-    <p class="muted"><strong>Poll:</strong> on a scale of 1&ndash;5, how helpful was this content for your role?</p>
   </div>`,
 },
 
-/* 18 -------------------------------------------------- */
+/* 21 -------------------------------------------------- */
+{
+  id: "poll-helpful",
+  title: "Poll",
+  html: `<div class="center" style="min-height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <p class="pill-lg">Poll</p>
+    <h2 style="max-width:24ch;font-size:clamp(2.2rem,4.6vw,4rem)">On a scale of 1&ndash;5, how helpful was this content for your role?</h2>
+  </div>`,
+},
+
+/* 22 -------------------------------------------------- */
 {
   id: "thank-you",
   title: "Thank you",
