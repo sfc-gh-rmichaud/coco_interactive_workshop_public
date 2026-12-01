@@ -8,9 +8,9 @@ is private, and anyone re-running the workshop can use it.
 | Role | Responsibilities |
 |---|---|
 | **Presenter** | Slides, live demonstration in CoCo Desktop, pacing. |
-| **Co-host / moderator** (required) | Chat, polls and surveys; triages blockers to the right section of `EVENT_GUIDE.md`; flags recurring problems to the presenter; keeps time. |
+| **Co-host / moderator** (required) | Q&A, polls and surveys; triages blockers to the right section of `EVENT_GUIDE.md`; flags recurring problems to the presenter; keeps time. |
 
-The event requires a second host in the meeting to run chat, polls and surveys.
+The event requires a second host in the meeting to run Q&A, polls and surveys. Chat is disabled for this webinar; attendees ask questions in the Q&A tool.
 **Confirm who is doing it before the day** -- being a listed speaker is not the
 same as having agreed to moderate.
 
@@ -26,19 +26,19 @@ measured in a live run; Lab 32 is the tightest block.
 
 | Time | Min | Block | Slides | Poll |
 |---|---|---|---|---|
-| 12:00 | 12 | Welcome, Part 1 bridge, agenda, possibilities by role, prompt pattern, reusable context, guardrails | 1-7 | -- |
-| 12:12 | 4 | Prerequisites and readiness check | 8 | **Readiness** |
-| 12:16 | 8 | Lab 10 checkpoint (Steps 1-2) | 9 | -- |
-| 12:24 | 15 | Lab 11 checkpoint (Steps 1-3) | 10 | **Confidence** at about 12:35 |
-| 12:39 | 16 | Lab 21 checkpoint (Step 1 demo, Steps 2-3) | 11 | -- |
-| 12:55 | 15 | Lab 31 checkpoint (Step 1 demo, Steps 2-3) | 12 | **Biggest challenge** |
-| 1:10 | 16 | Lab 32 checkpoint (Step 1 demo, Steps 2-3) | 13 | -- |
-| 1:26 | 4 | Save context, clean up, signpost the catalog | 14-18 | **Usefulness for your role** |
+| 12:00 | 12 | Welcome, Part 1 bridge, what CoCo is, control plane, agenda, possibilities by role, guardrails | 1-7 | -- |
+| 12:12 | 4 | Prerequisites and readiness check | 8 | -- |
+| 12:16 | 8 | Lab 10 checkpoint (Steps 1-2) | 9-10 | **Confidence** (slide 9, before Lab 10) |
+| 12:24 | 15 | Lab 11 checkpoint (Steps 1-3) | 11 | -- |
+| 12:39 | 16 | Lab 21 checkpoint (Step 1 demo, Steps 2-3) | 12-13 | **Pace** (slide 12, before Lab 21) |
+| 12:55 | 15 | Lab 31 checkpoint (Step 1 demo, Steps 2-3) | 14 | -- |
+| 1:10 | 16 | Lab 32 checkpoint (Step 1 demo, Steps 2-3) | 15-16 | **Biggest challenge** (slide 15, before Lab 32) |
+| 1:26 | 4 | Save context, clean up, signpost the catalog | 17-22 | **Helpfulness** (slide 21) |
 
 Blocks total 90 minutes. Polls run inside their blocks; they do not add time.
-There is no protected Q&A block: the co-host answers questions in chat
+There is no protected Q&A block: the co-host answers questions in the Q&A tool
 throughout and surfaces the common ones to the presenter between labs. The
-catalog slides (15-16) are a ten-second signpost, not narration.
+catalog slides (18-19) are a ten-second signpost, not narration.
 
 ### When running behind
 
@@ -57,13 +57,12 @@ service keeps running until it is dropped.
 
 ## Polls
 
-1. **Readiness** (slide 8): *On a scale of 1-5, how ready are you to follow
-   along hands-on?*
-2. **Confidence check** (during Lab 11): *How confident are you guiding CoCo
-   through a multi-step data exploration?*
-3. **Focus check** (slide 12): *What is the biggest challenge you've
-   encountered so far in the lab?*
-4. **Closing**: *On a scale of 1-5, how helpful is this content for your role?*
+Each poll is its own title slide. Read the question aloud and launch the matching poll.
+
+1. **Confidence** (slide 9): *How confident are you feeling about the material we've covered so far?*
+2. **Pace** (slide 12): *On a scale of 1-5, how is the current pace of the lab section?*
+3. **Biggest challenge** (slide 15): *What is the biggest challenge you've encountered so far in the labs?*
+4. **Helpfulness** (slide 21): *On a scale of 1-5, how helpful was this content for your role?*
 
 ## Readiness gates before the day
 
@@ -91,7 +90,7 @@ These are decisions and checks, not things the materials can do for you.
 - [ ] **Event copy approved** by the event's legal and marketing review,
       including the change from two hours to 90 minutes.
 
-## Handling blockers in chat
+## Handling blockers in Q&A
 
 | Symptom | Point them to |
 |---|---|

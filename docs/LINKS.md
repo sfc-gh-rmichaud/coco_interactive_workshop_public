@@ -2,7 +2,7 @@
 
 Everything cited in the deck, plus the useful reference pages. The links slide near the end of the presentation lists the essentials so nobody has to photograph the screen.
 
-Setting up a machine from scratch? [`PREREQUISITES.html`](PREREQUISITES.html) in this folder is the step-by-step version, for macOS, Windows, and Linux.
+Setting up a machine from scratch? [`PREREQUISITES.html`](PREREQUISITES.html) in this folder is the step-by-step version, for CoCo Desktop on macOS and Windows.
 
 - [Snowflake extension in VS Code](https://docs.snowflake.com/en/user-guide/vscode-ext)
 - [Official Snowflake extension Marketplace listing](https://marketplace.visualstudio.com/items?itemName=snowflake.snowflake-vsc)

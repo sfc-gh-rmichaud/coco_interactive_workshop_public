@@ -20,12 +20,11 @@ other Snowflake practitioners.
 |---|---|
 | **[EVENT_GUIDE.md](EVENT_GUIDE.md)** ([HTML](docs/html/EVENT_GUIDE.html)) | The session, step by step: schedule, prework, every prompt, and what "done" looks like. Works live or on demand. |
 | **[presentation/index.html](presentation/index.html)** | The slides. One self-contained file -- download it and open it in a browser. Arrow keys to move, `D` for light/dark, `G` for the slide grid. |
-| **[docs/PREREQUISITES.html](docs/PREREQUISITES.html)** | Detailed setup for macOS, Windows and Linux, including administrator steps. |
+| **[docs/PREREQUISITES.html](docs/PREREQUISITES.html)** | Setup for CoCo Desktop on macOS and Windows, including administrator steps. |
 | **[LABS.md](LABS.md)** | All 26 labs grouped by track for continued practice, including Lab 12 diagramming. |
-| **[FACILITATION.md](FACILITATION.md)** ([HTML](docs/html/FACILITATION.html)) | Run of show, polls and co-host notes for the hosts. |
 | **[templates/PROJECT_CONTEXT.md](templates/PROJECT_CONTEXT.md)** | The reusable project note you finish the session with. |
 
-Prefer a browser? The guide, the facilitation notes and this README are also
+Prefer a browser? The guide and this README are also
 rendered as self-contained HTML in [`docs/html/`](docs/html/README.html) --
 download and open them like the slides.
 
@@ -42,7 +41,7 @@ download and open them like the slides.
 | 1:26 | Save reusable context and clean up |
 
 That is five focused checkpoints, not five complete labs: each covers a lab's
-first steps, and the rest is take-home. Questions go in chat throughout. Times
+first steps, and the rest is take-home. Questions go in the Q&A tool throughout. Times
 are guidance.
 
 ## What you need
@@ -102,7 +101,6 @@ interfere with each other.
 
 ```
 EVENT_GUIDE.md      the live session, step by step
-FACILITATION.md     run-of-show, polls and co-host notes for the hosts
 LABS.md             full 26-lab catalog grouped by track
 presentation/       the slides (self-contained HTML)
 labs/               all lab guides and their required SQL, templates and fixtures

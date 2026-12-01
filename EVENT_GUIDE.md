@@ -14,8 +14,7 @@ hours. Each block names the steps we do live; the rest of every lab is in
 
 ## Schedule
 
-All times Eastern and approximate. If we run behind, we cut a lab's later
-steps -- never verification or cleanup. Ask questions in chat at any time.
+All times Eastern and approximate. Ask questions at any time in the Q&A tool.
 
 | Time (ET) | Minutes | Block | Done when |
 |---|---|---|---|
@@ -67,9 +66,8 @@ features work.
 From here on, **never run as `ACCOUNTADMIN`.** Select `COCO_WS_USER` in **both**
 your CoCo Desktop connection and your SQL session (Snowflake CLI or Snowsight).
 
-1. **CoCo Desktop** installed, signed in, and working. Part 1 covered this. If
-   you are on Linux, Desktop is not available; follow along with the
-   [CLI or VS Code route](docs/PREREQUISITES.html).
+1. **CoCo Desktop** installed, signed in, and working. Part 1 covered this.
+   Setup details are in [the prerequisites](docs/PREREQUISITES.html).
 2. **Download this repository** (green *Code* button, *Download ZIP*, or
    `git clone`) and open the folder as a project in CoCo Desktop.
 3. **Check your account** (read-only):
@@ -121,7 +119,7 @@ is active? Read-only -- do not change anything.
 and switch connections.
 
 **Not ready?** Watch along. Every step is in this guide; post your blocker in
-chat and the co-host will help or point you to the fix.
+the Q&A tool and we will help or point you to the fix.
 
 ## Lab 10 checkpoint (12:16) -- research a question
 
